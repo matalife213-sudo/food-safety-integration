@@ -113,7 +113,7 @@
       { install-id: install-id }
       {
         selection-id: (get selection-id (unwrap! existing (err u203))),
-        installation-status: (if (= percent-complete max-percent) "completed" "in-progress"),
+        installation-status: (if (is-eq percent-complete max-percent) "completed" "in-progress"),
         percent-complete: percent-complete,
         start-date: (get start-date (unwrap! existing (err u204))),
         expected-completion: (get expected-completion (unwrap! existing (err u205))),
@@ -160,7 +160,7 @@
       { support-id: support-id }
       {
         install-id: install-id,
-        support-ticket: (concat "TICKET" (uint-to-ascii support-id)),
+        support-ticket: "SUPPORT-TICKET",
         issue-description: issue-description,
         resolution-status: "open",
         support-level: support-level,
@@ -189,17 +189,4 @@
   (map-get? support-tracking { support-id: support-id })
 )
 
-(define-private (concat (a (string-ascii 50)) (b (string-ascii 50)))
-  (unwrap! (as-max-len? (concat a b) u100) "")
-)
-
-(define-private (uint-to-ascii (n uint))
-  (if (= n u0)
-    "0"
-    (if (< n u10)
-      (if (= n u1) "1" (if (= n u2) "2" (if (= n u3) "3" (if (= n u4) "4" (if (= n u5) "5" (if (= n u6) "6" (if (= n u7) "7" (if (= n u8) "8" "9"))))))))
-      "NUM"
-    )
-  )
-)
 
